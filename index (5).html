@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Download Wrestling Trainer</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+    body {
+      background: #111;
+      color: white;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 50px;
+    }
+    button {
+      padding: 15px 25px;
+      font-size: 22px;
+      background: #00eaff;
+      border: none;
+      border-radius: 10px;
+      color: black;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+    #qrcode {
+      margin-top: 30px;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Download Wrestling Trainer</h1>
+<p>Scan the QR code or click the button below to download.</p>
+
+<div id="qrcode"></div>
+<br>
+<button id="downloadBtn">Download index.html</button>
+
+<script>
+  // TODO: Replace this URL with your GitHub raw URL
+  const githubRawURL = "https://gist.githubusercontent.com/lbrown03225-sudo/c13a875057ca37001cfd82cae01053a0/raw/6eac54f2b59cd843ffb08e4bda2ae62ec5f935da/download.html";
+
+  // Generate QR code
+  new QRCode(document.getElementById("qrcode"), {
+    text: githubRawURL,
+    width: 256,
+    height: 256
+  });
+
+  // Download button functionality
+  document.getElementById("downloadBtn").addEventListener("click", () => {
+    const a = document.createElement("a");
+    a.href = githubRawURL;
+    a.download = "index.html";
+    a.click();
+  });
+</script>
+
+</body>
+</html>
